@@ -20,6 +20,16 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const router = useRouter();
 
+  const handleProfilePress = async () => {
+  const user = await AsyncStorage.getItem('user');
+
+  if (user) {
+    router.push('/profile');
+  } else {
+    router.push('/auth/login');
+  }
+};
+
   // 👉 CATEGORIES ZA DAR
   const categories = [
     'All',
@@ -78,12 +88,19 @@ export default function Home() {
         <View style={styles.topBar}>
           <Text style={styles.logo}>Vyumba</Text>
 
-          <View style={{ flexDirection: 'row' }}>
-            <Ionicons name="notifications-outline" size={24} color="white" style={{ marginRight: 15 }} />
-            <Ionicons name="search" size={24} color="white" />
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Ionicons
+              name="notifications-outline"
+              size={24}
+              color="black"
+              style={{ marginRight: 15 }}
+            />
+
+           <TouchableOpacity onPress={() => router.push('/profile')}>
+  <Ionicons name="person-circle-outline" size={40} color="black" />
+</TouchableOpacity>
           </View>
         </View>
-
         {/* SEARCH BAR */}
         <View style={styles.searchBox}>
           <TextInput
